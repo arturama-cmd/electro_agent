@@ -1,0 +1,321 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[margin=2.2cm]{geometry}
+\setlength{\parindent}{0pt}
+
+\definecolor{ubbblue}{RGB}{0,51,102}
+\definecolor{wireblue}{RGB}{20,50,170}
+
+% puntaje: numero en circulo rojo
+\newcommand{\pts}[1]{\tikz[baseline=(c.base)]\node[circle,draw=red,text=red,thick,inner sep=1.3pt,font=\small\bfseries](c){#1};}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\isale}[1]{%
+  \draw[ubbblue,line width=1.4pt,fill=white] (#1) circle (0.2);
+  \fill[ubbblue] (#1) circle (0.075);}
+\newcommand{\ientra}[1]{%
+  \draw[ubbblue,line width=1.4pt,fill=white] (#1) circle (0.2);
+  \draw[ubbblue,line width=1.4pt] ($(#1)+(-0.13,-0.13)$)--($(#1)+(0.13,0.13)$)
+        ($(#1)+(-0.13,0.13)$)--($(#1)+(0.13,-0.13)$);}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{Pauta -- Certamen 4 -- Forma C}}\\[4pt]
+    {\normalsize F\'isica II - Electromagnetismo \quad\textbullet\quad 27 de Noviembre, 2026}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+Pregunta & Tema & Puntaje\\
+\midrule
+1 & Ley de Biot-Savart: alambre con dos arcos & 20\\
+2 & Fuerza entre conductores rectil\'ineos infinitos & 20\\
+3 & Inducci\'on: bobina dentro de un solenoide & 19\\
+\midrule
+ & \textbf{Total} & \textbf{59}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\fcolorbox{ubbblue}{ubbblue!5}{%
+\begin{minipage}{0.92\textwidth}
+\centering
+\textbf{\textcolor{ubbblue}{Productos cruz de los vectores unitarios}}\\[3pt]
+$\hat{\imath}\times\hat{\jmath}=\hat{k}$,\quad
+$\hat{\jmath}\times\hat{k}=\hat{\imath}$,\quad
+$\hat{k}\times\hat{\imath}=\hat{\jmath}$,\qquad
+$\hat{\jmath}\times\hat{\imath}=-\hat{k}$,\quad
+$\hat{k}\times\hat{\jmath}=-\hat{\imath}$,\quad
+$\hat{\imath}\times\hat{k}=-\hat{\jmath}$
+\end{minipage}}
+\end{center}
+
+%======================================================================
+\section*{Pregunta 1 \quad\textcolor{red}{(20 puntos)}}
+
+\noindent\begin{minipage}[t]{0.56\linewidth}
+\vspace{0pt}
+Datos: $I = 200$ [mA] $= 0{,}2$ [A], $R_1 = 6{,}0$ [cm] $= 0{,}06$ [m],
+$R_2 = 12{,}0$ [cm] $= 0{,}12$ [m], $\mu_0 = 4\pi\times10^{-7}$ [T$\cdot$m/A].
+
+\medskip
+Recorrido de la corriente (de $+$ a $-$):
+\begin{itemize}\setlength\itemsep{1pt}
+    \item arco $R_1$: de $0^\circ$ a $90^\circ$ (\textbf{antihorario});
+    \item tramo recto sobre el eje $y$: de $y = R_1$ a $y = R_2$;
+    \item arco $R_2$: de $90^\circ$ a $-45^\circ$ (\textbf{horario}).
+\end{itemize}
+Ley de Biot-Savart para el campo en el origen ($\vec{r} = \vec{0}$):
+\[
+    d\vec{B} = \frac{\mu_0 I}{4\pi}\,\frac{d\vec{\ell}\times(\vec{r}-\vec{r}\,')}{|\vec{r}-\vec{r}\,'|^3}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.15, >=Stealth, line width=0.9pt]
+    \draw[->] (-1.2,0)--(2.6,0) node[right]{$X$};
+    \draw[->] (0,-2.2)--(0,2.5) node[above]{$Y$};
+    \draw[wireblue,line width=2.2pt] (0:1) arc[start angle=0, end angle=90, radius=1];
+    \draw[wireblue,line width=2.2pt] (0,1)--(0,2);
+    \draw[wireblue,line width=2.2pt] (90:2) arc[start angle=90, end angle=-45, radius=2];
+    \draw[->,red,line width=1.1pt] (35:1)  arc[start angle=35, end angle=60, radius=1];
+    \draw[->,red,line width=1.1pt] (40:2)  arc[start angle=40, end angle=15, radius=2];
+    \draw[->,red,line width=1.1pt] (0,1.35)--(0,1.7);
+    \draw[line width=0.6pt] (0,0)--(-45:2);
+    \node[font=\large] at (1.22,0.22){$+$};
+    \node[font=\large] at ($(-45:2)+(-0.05,-0.32)$){$-$};
+    \node[font=\small] at (-20:0.88){$45^\circ$};
+    \node[font=\small] at (0.45,0.35){$R_1$};
+    \node[font=\small] at (1.25,0.95){$R_2$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize Fig.\ 1 (en rojo, sentido de la corriente).}
+\end{minipage}
+
+\subsection*{(a) Arco de radio menor $R_1$ \quad\textcolor{red}{(7 puntos)}}
+
+Posici\'on del elemento de corriente, con $0 \le \theta \le \pi/2$:
+\begin{align*}
+    \vec{r}\,' &= R_1\cos\theta\,\hat{\imath} + R_1\sin\theta\,\hat{\jmath},\qquad
+    \vec{r}-\vec{r}\,' = -R_1\cos\theta\,\hat{\imath} - R_1\sin\theta\,\hat{\jmath},\qquad
+    |\vec{r}-\vec{r}\,'| = R_1 && \pts{1}\\
+    d\vec{\ell} &= \bigl(-R_1\sin\theta\,\hat{\imath} + R_1\cos\theta\,\hat{\jmath}\bigr)\,d\theta && \pts{1}
+\end{align*}
+Producto cruz:
+\begin{align*}
+    d\vec{\ell}\times(\vec{r}-\vec{r}\,')
+    &= R_1^2\,d\theta\,\bigl[(-\sin\theta)(-\sin\theta)\,(\hat{\imath}\times\hat{\jmath})
+       + (\cos\theta)(-\cos\theta)\,(\hat{\jmath}\times\hat{\imath})\bigr]\\
+    &= R_1^2\,d\theta\,(\sin^2\theta + \cos^2\theta)\,\hat{k} = R_1^2\,d\theta\,\hat{k} && \pts{2}
+\end{align*}
+Integrando de $0$ a $\pi/2$ (sentido antihorario):
+\[
+    \vec{B}_1 = \frac{\mu_0 I}{4\pi}\int_0^{\pi/2}\frac{R_1^2\,d\theta}{R_1^3}\,\hat{k}
+    = \frac{\mu_0 I}{4\pi R_1}\cdot\frac{\pi}{2}\,\hat{k} = \frac{\mu_0 I}{8R_1}\,\hat{k}
+    = \frac{(4\pi\times10^{-7})(0{,}2)}{8\,(0{,}06)}\,\hat{k}
+\]
+\[
+    \boxed{\vec{B}_1 = 5{,}24\times10^{-7}\,\hat{k}\ [\text{T}]}\ \pts{3}
+\]
+
+\subsection*{(b) Arco de radio mayor $R_2$ \quad\textcolor{red}{(7 puntos)}}
+
+Con la misma parametrizaci\'on ($\vec{r}\,' = R_2\cos\theta\,\hat{\imath} + R_2\sin\theta\,\hat{\jmath}$,
+$|\vec{r}-\vec{r}\,'| = R_2$) \pts{1}, el producto cruz es
+$d\vec{\ell}\times(\vec{r}-\vec{r}\,') = R_2^2\,d\theta\,\hat{k}$ \pts{2}. Ahora la corriente recorre
+el arco en sentido \textbf{horario}, de $\theta = \pi/2$ a $\theta = -\pi/4$:
+\[
+    \vec{B}_2 = \frac{\mu_0 I}{4\pi R_2}\int_{\pi/2}^{-\pi/4} d\theta\;\hat{k}
+    = \frac{\mu_0 I}{4\pi R_2}\left(-\frac{\pi}{4}-\frac{\pi}{2}\right)\hat{k}
+    = -\frac{3\mu_0 I}{16R_2}\,\hat{k}
+    = -\frac{3\,(4\pi\times10^{-7})(0{,}2)}{16\,(0{,}12)}\,\hat{k}\ \pts{2}
+\]
+\[
+    \boxed{\vec{B}_2 = -3{,}93\times10^{-7}\,\hat{k}\ [\text{T}]}\ \pts{2}
+\]
+(Regla de la mano derecha: corriente horaria $\Rightarrow$ campo entrando a la hoja, $-\hat{k}$.)
+
+\subsection*{(c) Tramo recto \quad\textcolor{red}{(3 puntos)}}
+
+El tramo est\'a sobre el eje $y$: $\vec{r}\,' = y\,\hat{\jmath}$, $d\vec{\ell} = dy\,\hat{\jmath}$ y
+$\vec{r}-\vec{r}\,' = -y\,\hat{\jmath}$. Ambos vectores son paralelos:
+\[
+    d\vec{\ell}\times(\vec{r}-\vec{r}\,') = (dy)(-y)\,(\hat{\jmath}\times\hat{\jmath}) = \vec{0}
+    \qquad\Longrightarrow\qquad
+    \boxed{\vec{B}_{\text{recto}} = \vec{0}}\ \pts{3}
+\]
+
+\subsection*{(d) Campo total en el origen \quad\textcolor{red}{(3 puntos)}}
+\[
+    \vec{B} = \vec{B}_1 + \vec{B}_{\text{recto}} + \vec{B}_2 = (5{,}24 - 3{,}93)\times10^{-7}\,\hat{k}
+    \qquad\Longrightarrow\qquad
+    \boxed{\vec{B} = 1{,}31\times10^{-7}\,\hat{k}\ [\text{T}]}\ \pts{3}
+\]
+Los arcos circulan en sentidos opuestos, por lo que sus campos se restan; domina el arco menor.
+
+\newpage
+%======================================================================
+\section*{Pregunta 2 \quad\textcolor{red}{(20 puntos)}}
+
+\noindent\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+Datos: $I_1 = 15$ [A] ($\otimes$, $-\hat{k}$) en $(-0{,}1;\,0)$; $I_2 = 10$ [A] ($\odot$, $+\hat{k}$) en
+$(0{,}1;\,0)$; $I_3 = 20$ [A] ($\odot$, $+\hat{k}$) en $(0;\,0{,}1)$ [m].
+
+\medskip
+Campo de un conductor infinito (ley de Amp\`ere) y fuerza por unidad de longitud:
+\[
+    \vec{B} = \frac{\mu_0 I}{2\pi r}\,\hat{n},\quad \hat{n} = \hat{u}_I\times\hat{u}_r;
+    \qquad \frac{\vec{F}}{L} = I_3\,\hat{k}\times\vec{B}
+\]
+con $\hat{u}_r$ dirigido desde el conductor fuente hacia el conductor 3.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.0, >=Stealth, line width=0.9pt]
+    \draw[->] (-3.0,0)--(3.0,0) node[right]{$+x$};
+    \draw[->] (0,-0.6)--(0,3.0) node[above]{$+y$};
+    \draw[gray,dashed] (-2.2,0)--(0,2.2)--(2.2,0);
+    \ientra{-2.2,0}
+    \isale{2.2,0}
+    \isale{0,2.2}
+    \node[ubbblue,above left] at (-2.2,0.2){$I_1$};
+    \node[ubbblue,above right] at (2.2,0.2){$I_2$};
+    \node[ubbblue,left] at (-0.25,2.3){$I_3$};
+    \node[gray,font=\footnotesize] at (-1.35,1.35){$r_1$};
+    \node[gray,font=\footnotesize] at (1.35,1.35){$r_2$};
+    \draw[->,red,line width=1.3pt] (0,2.2)--++(0.75,-0.75);
+    \node[red,font=\footnotesize,right] at (0.75,1.45){$\vec{B}_1$};
+    \draw[->,green!50!black,line width=1.3pt] (0,2.2)--++(-0.5,-0.5);
+    \node[green!50!black,font=\footnotesize,left] at (-0.5,1.7){$\vec{B}_2$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize Campos en la posici\'on del conductor 3.}
+\end{minipage}
+
+\subsection*{(a) Fuerza del conductor 1 sobre el conductor 3 \quad\textcolor{red}{(8 puntos)}}
+\begin{align*}
+    r_1 &= \sqrt{0{,}1^2 + 0{,}1^2} = 0{,}1414\ [\text{m}],\qquad
+    \hat{u}_{r} = \frac{(0{,}1;\ 0{,}1)}{0{,}1414} = \tfrac{1}{\sqrt2}\,(\hat{\imath}+\hat{\jmath}) && \pts{1}\\
+    \hat{n}_1 &= (-\hat{k})\times\tfrac{1}{\sqrt2}(\hat{\imath}+\hat{\jmath})
+    = -\tfrac{1}{\sqrt2}\bigl[(\hat{k}\times\hat{\imath}) + (\hat{k}\times\hat{\jmath})\bigr]
+    = \tfrac{1}{\sqrt2}\,(\hat{\imath}-\hat{\jmath}) && \pts{2}\\
+    \vec{B}_1 &= \frac{(4\pi\times10^{-7})(15)}{2\pi(0{,}1414)}\cdot\tfrac{1}{\sqrt2}(\hat{\imath}-\hat{\jmath})
+    = 1{,}5\times10^{-5}\,(\hat{\imath}-\hat{\jmath})\ [\text{T}] && \pts{3}\\
+    \frac{\vec{F}_{13}}{L} &= (20)\,\hat{k}\times1{,}5\times10^{-5}(\hat{\imath}-\hat{\jmath})
+    = 3{,}0\times10^{-4}\bigl[(\hat{k}\times\hat{\imath}) - (\hat{k}\times\hat{\jmath})\bigr]
+\end{align*}
+\[
+    \boxed{\frac{\vec{F}_{13}}{L} = 3{,}0\times10^{-4}\,(\hat{\imath}+\hat{\jmath})\ [\text{N/m}]}\ \pts{2}
+\]
+(Corrientes antiparalelas: repulsi\'on, $\vec{F}_{13}$ apunta desde 1 hacia 3.)
+
+\subsection*{(b) Fuerza del conductor 2 sobre el conductor 3 \quad\textcolor{red}{(8 puntos)}}
+\begin{align*}
+    r_2 &= 0{,}1414\ [\text{m}],\qquad
+    \hat{u}_{r} = \frac{(-0{,}1;\ 0{,}1)}{0{,}1414} = \tfrac{1}{\sqrt2}\,(-\hat{\imath}+\hat{\jmath}) && \pts{1}\\
+    \hat{n}_2 &= \hat{k}\times\tfrac{1}{\sqrt2}(-\hat{\imath}+\hat{\jmath})
+    = \tfrac{1}{\sqrt2}\bigl[-(\hat{k}\times\hat{\imath}) + (\hat{k}\times\hat{\jmath})\bigr]
+    = -\tfrac{1}{\sqrt2}\,(\hat{\imath}+\hat{\jmath}) && \pts{2}\\
+    \vec{B}_2 &= \frac{(4\pi\times10^{-7})(10)}{2\pi(0{,}1414)}\cdot\Bigl(-\tfrac{1}{\sqrt2}\Bigr)(\hat{\imath}+\hat{\jmath})
+    = -1{,}0\times10^{-5}\,(\hat{\imath}+\hat{\jmath})\ [\text{T}] && \pts{3}\\
+    \frac{\vec{F}_{23}}{L} &= (20)\,\hat{k}\times\bigl[-1{,}0\times10^{-5}(\hat{\imath}+\hat{\jmath})\bigr]
+    = -2{,}0\times10^{-4}\bigl[(\hat{k}\times\hat{\imath}) + (\hat{k}\times\hat{\jmath})\bigr]
+\end{align*}
+\[
+    \boxed{\frac{\vec{F}_{23}}{L} = 2{,}0\times10^{-4}\,(\hat{\imath}-\hat{\jmath})\ [\text{N/m}]}\ \pts{2}
+\]
+(Corrientes paralelas: atracci\'on, $\vec{F}_{23}$ apunta desde 3 hacia 2.)
+
+\subsection*{(c) Fuerza resultante sobre el conductor 3 \quad\textcolor{red}{(2 puntos)}}
+\[
+    \frac{\vec{F}_R}{L} = \frac{\vec{F}_{13}}{L} + \frac{\vec{F}_{23}}{L}
+    = (3{,}0+2{,}0)\times10^{-4}\,\hat{\imath} + (3{,}0-2{,}0)\times10^{-4}\,\hat{\jmath}
+\]
+\[
+    \boxed{\frac{\vec{F}_R}{L} = (5\,\hat{\imath} + \hat{\jmath})\times10^{-4}\ [\text{N/m}]}\ \pts{2}
+\]
+Magnitud: $|\vec{F}_R/L| = \sqrt{5^2+1^2}\times10^{-4} = 5{,}10\times10^{-4}$ [N/m], a
+$\arctan(1/5) = 11{,}3^\circ$ sobre el eje $+x$.
+
+\subsection*{(d) Vector fuerza resultante \quad\textcolor{red}{(2 puntos)}}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth, line width=0.9pt]
+    \draw[->] (-1.0,0)--(4.0,0) node[right]{$+x$};
+    \draw[->] (0,-1.6)--(0,1.8) node[above]{$+y$};
+    \draw[->,red,line width=1.3pt] (0,0)--(1.8,1.8);
+    \node[red,above,font=\small] at (1.8,1.8){$\vec{F}_{13}/L$};
+    \draw[->,green!50!black,line width=1.3pt] (0,0)--(1.2,-1.2);
+    \node[green!50!black,below right,font=\small] at (1.2,-1.2){$\vec{F}_{23}/L$};
+    \draw[gray,dashed] (1.8,1.8)--(3.0,0.6) (1.2,-1.2)--(3.0,0.6);
+    \draw[->,orange!85!black,line width=1.8pt] (0,0)--(3.0,0.6);
+    \node[orange!85!black,right,font=\small] at (3.0,0.6){$\vec{F}_R/L$};
+    \node[font=\scriptsize] at (1.55,0.12){$11{,}3^\circ$};
+    \isale{0,0}
+    \node[ubbblue,below left] at (-0.15,-0.1){$I_3$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize Origen en el centro del conductor 3 (escala: $1$ unidad $= 1{,}67\times10^{-4}$ [N/m]).} \ \pts{2}
+\end{center}
+
+\newpage
+%======================================================================
+\section*{Pregunta 3 \quad\textcolor{red}{(19 puntos)}}
+
+Datos: solenoide de radio $r = 0{,}06$ [m] y $n = 800$ [vueltas/m], $I(t) = 9 - t^2$ [A]
+($0 \le t \le 3$ [s]); bobina \textbf{interior} de radio $r/2 = 0{,}03$ [m], $N = 40$ espiras y
+$R_e = 10$ [$\Omega$].
+
+\subsection*{(a) Flujo magn\'etico a trav\'es de la bobina \quad\textcolor{red}{(7 puntos)}}
+
+Campo uniforme en el interior del solenoide (ley de Amp\`ere):
+\[
+    B(t) = \mu_0\,n\,I(t) = (4\pi\times10^{-7})(800)(9-t^2) = 1{,}005\times10^{-3}\,(9-t^2)\ [\text{T}]
+    \ \pts{2}
+\]
+Como la bobina est\'a \textbf{dentro} del solenoide, todo su \'area est\'a atravesada por el campo:
+\[
+    A = \pi\left(\frac{r}{2}\right)^2 = \pi\,(0{,}03)^2 = 2{,}827\times10^{-3}\ [\text{m}^2]\ \pts{2}
+\]
+\[
+    \Phi_B(t) = B(t)\,A = (1{,}005\times10^{-3})(2{,}827\times10^{-3})(9-t^2)
+\]
+\[
+    \boxed{\Phi_B(t) = 2{,}84\times10^{-6}\,(9-t^2)\ [\text{Wb}]}\ \pts{3}
+\]
+
+\subsection*{(b) Fem inducida \quad\textcolor{red}{(6 puntos)}}
+\[
+    \eps(t) = -N\,\frac{d\Phi_B}{dt} = -(40)(2{,}84\times10^{-6})\,\frac{d}{dt}(9-t^2)
+    = -(40)(2{,}84\times10^{-6})(-2t)
+\]
+\[
+    \boxed{\eps(t) = 2{,}27\times10^{-4}\,t\ [\text{V}]}\ \pts{3}
+\]
+\[
+    \boxed{\eps(2) = (2{,}27\times10^{-4})(2) = 4{,}55\times10^{-4}\ [\text{V}] = 0{,}455\ [\text{mV}]}\ \pts{3}
+\]
+
+\subsection*{(c) Corriente inducida y ley de Lenz \quad\textcolor{red}{(6 puntos)}}
+\[
+    i(2) = \frac{\eps(2)}{R_e} = \frac{4{,}55\times10^{-4}}{10}
+    \quad\Longrightarrow\quad
+    \boxed{i(2) = 4{,}55\times10^{-5}\ [\text{A}] = 45{,}5\ [\mu\text{A}]}\ \pts{3}
+\]
+\textbf{Ley de Lenz:} la corriente $I(t) = 9 - t^2$ \textbf{disminuye}, por lo que el flujo a trav\'es
+de la bobina disminuye. La corriente inducida crea un campo que se opone a esa disminuci\'on, es decir,
+que refuerza el flujo:
+\begin{center}
+\fbox{\parbox{0.86\textwidth}{\centering el campo magn\'etico inducido tiene la \textbf{misma}
+direcci\'on que el campo del solenoide, y la corriente inducida circula en el \textbf{mismo} sentido
+que la corriente del solenoide.}}\ \pts{3}
+\end{center}
+
+\end{document}
