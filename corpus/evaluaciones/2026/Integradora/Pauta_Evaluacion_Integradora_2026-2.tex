@@ -1,0 +1,331 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{array,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.markings}
+\usepackage[american]{circuitikz}
+\usepackage[margin=2.2cm]{geometry}
+\setlength{\parindent}{0pt}
+
+\definecolor{ubbblue}{RGB}{0,51,102}
+
+% puntaje: numero en circulo rojo
+\newcommand{\pts}[1]{\tikz[baseline=(c.base)]\node[circle,draw=red,text=red,thick,inner sep=1.3pt,font=\small\bfseries](c){#1};}
+\ctikzset{bipoles/length=1.15cm}
+\newcommand{\mallaah}[2]{%
+  \draw[blue, very thick, postaction={decorate},
+        decoration={markings, mark=at position 1 with {\arrow[blue,scale=1.2]{>}}}]
+    (#1)+(0:0.55) arc[start angle=0, end angle=270, radius=0.55];
+  \node[blue] at (#1) {#2};}
+\newcommand{\isale}[1]{%
+  \draw[ubbblue,line width=1.4pt,fill=white] (#1) circle (0.2);
+  \fill[ubbblue] (#1) circle (0.075);}
+\newcommand{\ientra}[1]{%
+  \draw[ubbblue,line width=1.4pt,fill=white] (#1) circle (0.2);
+  \draw[ubbblue,line width=1.4pt] ($(#1)+(-0.13,-0.13)$)--($(#1)+(0.13,0.13)$)
+        ($(#1)+(-0.13,0.13)$)--($(#1)+(0.13,-0.13)$);}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{Pauta -- Evaluaci\'on Integradora}}\\[4pt]
+    {\normalsize F\'isica II - Electromagnetismo \quad\textbullet\quad 04 de Diciembre, 2026}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcc}
+\toprule
+Pregunta & Tema & Puntaje\\
+\midrule
+1 & Fuerza, campo y potencial el\'ectrico de cargas puntuales & 20\\
+2 & Circuito el\'ectrico (leyes de Kirchhoff) & 19\\
+3 & Fuerza entre conductores rectil\'ineos infinitos & 20\\
+\midrule
+ & \textbf{Total} & \textbf{59}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\section*{Pregunta 1 \quad\textcolor{red}{(20 puntos)}}
+
+Datos: $K = 9\times10^{9}$ [N$\cdot$m$^2$/C$^2$],
+\[
+    q_1 = +4\times10^{-6}\ [\text{C}],\qquad q_2 = -2\times10^{-6}\ [\text{C}],\qquad
+    q_3 = +5\times10^{-6}\ [\text{C}]
+\]
+\[
+    \vec{r}_1 = -3\,\hat{\imath} + 4\,\hat{\jmath}\ [\text{m}],\qquad
+    \vec{r}_2 = 4\,\hat{\imath} - 3\,\hat{\jmath}\ [\text{m}]
+\]
+Posici\'on de $q_3$ (de polares a cartesianas, $r_3 = 3$ [m], $\theta_3 = 210^\circ$):
+\[
+    \vec{r}_3 = 3\cos210^\circ\,\hat{\imath} + 3\sin210^\circ\,\hat{\jmath}
+    = -2{,}598\,\hat{\imath} - 1{,}5\,\hat{\jmath}\ [\text{m}]\ \pts{1}
+\]
+
+\subsection*{(a) Fuerza neta sobre $q_3$ \quad\textcolor{red}{(8 puntos)}}
+
+\textbf{Fuerza de $q_1$ sobre $q_3$:}
+\begin{align*}
+    \vec{r}_3 - \vec{r}_1 &= (-2{,}598 - (-3))\,\hat{\imath} + (-1{,}5 - 4)\,\hat{\jmath}
+    = 0{,}402\,\hat{\imath} - 5{,}5\,\hat{\jmath}\ [\text{m}],\qquad
+    |\vec{r}_3 - \vec{r}_1| = 5{,}515\ [\text{m}]\\[3pt]
+    \vec{F}_{13} &= K\,\frac{q_1 q_3\,(\vec{r}_3-\vec{r}_1)}{|\vec{r}_3-\vec{r}_1|^3}
+    = \frac{(9\times10^{9})(4\times10^{-6})(5\times10^{-6})}{(5{,}515)^3}\,(0{,}402\,\hat{\imath} - 5{,}5\,\hat{\jmath})\\[3pt]
+    &= 1{,}073\times10^{-3}\,(0{,}402\,\hat{\imath} - 5{,}5\,\hat{\jmath})
+    = 4{,}31\times10^{-4}\,\hat{\imath} - 5{,}90\times10^{-3}\,\hat{\jmath}\ [\text{N}] && \pts{3}
+\end{align*}
+
+\textbf{Fuerza de $q_2$ sobre $q_3$:}
+\begin{align*}
+    \vec{r}_3 - \vec{r}_2 &= (-2{,}598 - 4)\,\hat{\imath} + (-1{,}5 - (-3))\,\hat{\jmath}
+    = -6{,}598\,\hat{\imath} + 1{,}5\,\hat{\jmath}\ [\text{m}],\qquad
+    |\vec{r}_3 - \vec{r}_2| = 6{,}766\ [\text{m}]\\[3pt]
+    \vec{F}_{23} &= K\,\frac{q_2 q_3\,(\vec{r}_3-\vec{r}_2)}{|\vec{r}_3-\vec{r}_2|^3}
+    = \frac{(9\times10^{9})(-2\times10^{-6})(5\times10^{-6})}{(6{,}766)^3}\,(-6{,}598\,\hat{\imath} + 1{,}5\,\hat{\jmath})\\[3pt]
+    &= -2{,}905\times10^{-4}\,(-6{,}598\,\hat{\imath} + 1{,}5\,\hat{\jmath})
+    = 1{,}92\times10^{-3}\,\hat{\imath} - 4{,}36\times10^{-4}\,\hat{\jmath}\ [\text{N}] && \pts{3}
+\end{align*}
+
+\textbf{Superposici\'on por componentes:}
+\begin{align*}
+    \vec{F}_3 &= (4{,}31\times10^{-4} + 1{,}92\times10^{-3})\,\hat{\imath}
+               + (-5{,}90\times10^{-3} - 4{,}36\times10^{-4})\,\hat{\jmath}
+\end{align*}
+\[
+    \boxed{\vec{F}_3 = 2{,}35\times10^{-3}\,\hat{\imath} - 6{,}34\times10^{-3}\,\hat{\jmath}\ [\text{N}],
+    \qquad |\vec{F}_3| = 6{,}76\times10^{-3}\ [\text{N}]}\ \pts{1}
+\]
+(Direcci\'on: $-69{,}7^\circ$ respecto del eje $+x$.)
+
+\subsection*{(b) Campo el\'ectrico total en el origen \quad\textcolor{red}{(8 puntos)}}
+
+Con $\vec{r} = \vec{0}$: \ $\vec{E}_j = K\,\dfrac{q_j\,(\vec{0}-\vec{r}_j)}{|\vec{r}_j|^3}$, con
+$|\vec{r}_1| = |\vec{r}_2| = 5$ [m] y $|\vec{r}_3| = 3$ [m].
+\begin{align*}
+    \vec{E}_1 &= \frac{(9\times10^{9})(4\times10^{-6})}{5^3}\,(3\,\hat{\imath} - 4\,\hat{\jmath})
+    = 288\,(3\,\hat{\imath} - 4\,\hat{\jmath}) = 864\,\hat{\imath} - 1152\,\hat{\jmath}\ [\text{N/C}] && \pts{2}\\
+    \vec{E}_2 &= \frac{(9\times10^{9})(-2\times10^{-6})}{5^3}\,(-4\,\hat{\imath} + 3\,\hat{\jmath})
+    = -144\,(-4\,\hat{\imath} + 3\,\hat{\jmath}) = 576\,\hat{\imath} - 432\,\hat{\jmath}\ [\text{N/C}] && \pts{2}\\
+    \vec{E}_3 &= \frac{(9\times10^{9})(5\times10^{-6})}{3^3}\,(2{,}598\,\hat{\imath} + 1{,}5\,\hat{\jmath})
+    = 1666{,}7\,(2{,}598\,\hat{\imath} + 1{,}5\,\hat{\jmath}) = 4330\,\hat{\imath} + 2500\,\hat{\jmath}\ [\text{N/C}] && \pts{2}
+\end{align*}
+\[
+    \vec{E} = (864 + 576 + 4330)\,\hat{\imath} + (-1152 - 432 + 2500)\,\hat{\jmath}
+\]
+\[
+    \boxed{\vec{E} = 5770\,\hat{\imath} + 916\,\hat{\jmath}\ [\text{N/C}],\qquad |\vec{E}| = 5842\ [\text{N/C}]}\ \pts{2}
+\]
+(Direcci\'on: $9{,}0^\circ$ respecto del eje $+x$.)
+
+\subsection*{(c) Potencial el\'ectrico total en el origen \quad\textcolor{red}{(4 puntos)}}
+\begin{align*}
+    V_1 &= K\,\frac{q_1}{|\vec{r}_1|} = \frac{(9\times10^{9})(4\times10^{-6})}{5} = 7200\ [\text{V}]\\[3pt]
+    V_2 &= K\,\frac{q_2}{|\vec{r}_2|} = \frac{(9\times10^{9})(-2\times10^{-6})}{5} = -3600\ [\text{V}]\\[3pt]
+    V_3 &= K\,\frac{q_3}{|\vec{r}_3|} = \frac{(9\times10^{9})(5\times10^{-6})}{3} = 15000\ [\text{V}] && \pts{3}
+\end{align*}
+\[
+    \boxed{V = 7200 - 3600 + 15000 = 18600\ [\text{V}] = 1{,}86\times10^{4}\ [\text{V}]}\ \pts{1}
+\]
+
+\newpage
+%======================================================================
+\section*{Pregunta 2 \quad\textcolor{red}{(19 puntos)}}
+
+\noindent\begin{minipage}[t]{0.50\linewidth}
+\vspace{0pt}
+Datos: $R_1 = 4$, $R_2 = 3$, $R_3 = 8$, $R_4 = 12$, $R_5 = 1$, $R_6 = 8$ [$\Omega$];
+$\varepsilon_1 = 3$ [V], $\varepsilon_2 = 12$ [V]. Ambas corrientes de malla circulan en sentido
+\textbf{antihorario}.
+
+\medskip
+Convenci\'on: al recorrer una resistencia en el sentido de la corriente, $\Delta V = -IR$; al
+atravesar una fuente de $-$ a $+$ (de la placa corta a la larga), $\Delta V = +\varepsilon$.
+
+\medskip
+La corriente en $R_4$ es $I_3$, definida hacia abajo.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}\centering
+\begin{circuitikz}[every node/.style={font=\small}, scale=0.8, transform shape]
+  \draw (0,3.5) to[battery1, l={$\varepsilon_1$}] (1.6,3.5)
+                to[R, l=$R_1$] (3.5,3.5) -- (7,3.5);
+  \draw (0,0) to[R, l=$R_3$] (0,3.5);
+  \draw (3.5,3.5) to[R, l_=$R_4$, i>^=$I_3$] (3.5,0);
+  \draw (7,0) to[R, l_=$R_5$] (7,1.75) to[R, l_=$R_2$] (7,3.5);
+  \draw (0,0) -- (3.5,0);
+  \draw (5.2,0) to[battery1, l={$\varepsilon_2$}] (3.5,0);
+  \draw (5.2,0) to[R, l=$R_6$] (7,0);
+  \node[circ] at (3.5,3.5) {}; \node[circ] at (3.5,0) {};
+  \mallaah{1.75,1.75}{$I_1$}
+  \mallaah{5.25,1.75}{$I_2$}
+\end{circuitikz}
+\end{minipage}
+
+\subsection*{(a) Leyes de Kirchhoff: corrientes $I_1$, $I_2$ e $I_3$ \quad\textcolor{red}{(11 puntos)}}
+
+Inc\'ognitas: $I_1$ (malla izquierda), $I_2$ (malla derecha) e $I_3$ (corriente por $R_4$, hacia
+abajo).
+
+\medskip
+\textbf{Ecuaci\'on de nodo} (nodo superior central). Por el cable superior derecho \textbf{entra}
+$I_2$; por $R_1$ \textbf{sale} $I_1$ hacia la izquierda y por $R_4$ \textbf{sale} $I_3$ hacia abajo:
+\[
+    \sum I_{\text{entran}} = \sum I_{\text{salen}}:\qquad I_2 = I_1 + I_3
+    \qquad\Longrightarrow\qquad I_3 = I_2 - I_1\ \pts{1}
+\]
+
+\textbf{Malla izquierda} (antihorario, desde la esquina superior izquierda: $R_3$ hacia abajo; $R_4$
+hacia arriba, es decir, \emph{contra} $I_3$; $R_1$ hacia la izquierda; $\varepsilon_1$ de $-$ a $+$):
+\begin{align*}
+    -R_3 I_1 + R_4 I_3 - R_1 I_1 + \varepsilon_1 &= 0\\
+    -8 I_1 + 12\,I_3 - 4 I_1 + 3 &= 0\\
+\intertext{Reemplazando $I_3 = I_2 - I_1$:}
+    -12\,I_1 + 12\,(I_2 - I_1) + 3 &= 0
+    \quad\Longrightarrow\quad 24\,I_1 - 12\,I_2 = 3 && \pts{4}
+\end{align*}
+
+\textbf{Malla derecha} (antihorario, desde el nodo superior central: $R_4$ hacia abajo, es decir,
+\emph{a favor} de $I_3$; $\varepsilon_2$ de $-$ a $+$; $R_6$; $R_5$ y $R_2$ hacia arriba):
+\begin{align*}
+    -R_4 I_3 + \varepsilon_2 - R_6 I_2 - (R_5 + R_2) I_2 &= 0\\
+    -12\,I_3 + 12 - 8 I_2 - 4 I_2 &= 0\\
+\intertext{Reemplazando $I_3 = I_2 - I_1$:}
+    -12\,(I_2 - I_1) + 12 - 12\,I_2 &= 0
+    \quad\Longrightarrow\quad 12\,I_1 - 24\,I_2 = -12 && \pts{4}
+\end{align*}
+
+\textbf{Resoluci\'on:} de la primera ecuaci\'on, $I_2 = 2I_1 - 0{,}25$. Reemplazando en la segunda:
+$12 I_1 - 24(2I_1 - 0{,}25) = -12 \Rightarrow -36\,I_1 = -18$. Luego, de la ecuaci\'on de nodo,
+$I_3 = I_2 - I_1$:
+\[
+    \boxed{I_1 = 0{,}50\ [\text{A}],\qquad I_2 = 0{,}75\ [\text{A}],\qquad
+    I_3 = 0{,}25\ [\text{A}]\ \text{(hacia abajo)}}\ \pts{2}
+\]
+Las tres son positivas: los sentidos supuestos son los correctos.
+
+\textbf{Verificaci\'on} (balance de potencia):
+$P_{\text{fuentes}} = \varepsilon_1 I_1 + \varepsilon_2 I_2 = 3(0{,}5) + 12(0{,}75) = 10{,}5$ [W];
+$P_{\text{resist.}} = (4+8)(0{,}5)^2 + 12(0{,}25)^2 + (3+1+8)(0{,}75)^2 = 3 + 0{,}75 + 6{,}75 = 10{,}5$ [W]. \checkmark
+
+\subsection*{(b) Diferencia de potencial en $R_4$ \quad\textcolor{red}{(4 puntos)}}
+\[
+    \Delta V_{R_4} = I_3\,R_4 = (0{,}25)(12)\ \pts{2}
+    \qquad\Longrightarrow\qquad
+    \boxed{\Delta V_{R_4} = 3{,}0\ [\text{V}]}\ \pts{2}
+\]
+
+\subsection*{(c) Potencia disipada en $R_2$ \quad\textcolor{red}{(4 puntos)}}
+
+Por $R_2$ circula s\'olo la corriente de la malla derecha, $I_2$:
+\[
+    P_{R_2} = I_2^2\,R_2 = (0{,}75)^2(3)\ \pts{2}
+    \qquad\Longrightarrow\qquad
+    \boxed{P_{R_2} = 1{,}69\ [\text{W}]}\ \pts{2}
+\]
+
+\newpage
+%======================================================================
+\section*{Pregunta 3 \quad\textcolor{red}{(20 puntos)}}
+
+\noindent\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+Datos: $I_1 = 20$ [A] ($\otimes$, $-\hat{k}$) en $(0{,}2;\,0{,}2)$; $I_2 = 30$ [A] ($\odot$, $+\hat{k}$)
+en $(-0{,}3;\,0)$; $I_3 = 10$ [A] ($\odot$, $+\hat{k}$) en el origen [m].
+
+\medskip
+Campo de un conductor infinito (ley de Amp\`ere) y fuerza por unidad de longitud:
+\[
+    \vec{B} = \frac{\mu_0 I}{2\pi r}\,\hat{n},\quad \hat{n} = \hat{u}_I\times\hat{u}_r;
+    \qquad \frac{\vec{F}}{L} = I_3\,\hat{k}\times\vec{B}
+\]
+con $\hat{u}_r$ dirigido desde el conductor fuente hacia el conductor 3.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth, line width=0.9pt]
+    \draw[->] (-3.6,0)--(3.0,0) node[right]{$+x$};
+    \draw[->] (0,-1.4)--(0,3.1) node[above]{$+y$};
+    \draw[gray,dashed] (0,0)--(2.2,2.2);
+    \isale{0,0}
+    \isale{-3.0,0}
+    \ientra{2.2,2.2}
+    \node[ubbblue,below right] at (0.15,-0.15){$I_3$};
+    \node[ubbblue,above] at (-3.0,0.25){$I_2$};
+    \node[ubbblue,above right] at (2.3,2.3){$I_1$};
+    \draw[->,red,line width=1.3pt] (0,0)--++(-0.8,0.8);
+    \node[red,font=\footnotesize,above] at (-0.8,0.8){$\vec{B}_1$};
+    \draw[->,green!50!black,line width=1.3pt] (0,0)--++(0,1.6);
+    \node[green!50!black,font=\footnotesize,right] at (0.05,1.55){$\vec{B}_2$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize Campos en la posici\'on del conductor 3.}
+\end{minipage}
+
+\subsection*{(a) Fuerza del conductor 1 sobre el conductor 3 \quad\textcolor{red}{(8 puntos)}}
+\begin{align*}
+    r_1 &= \sqrt{0{,}2^2 + 0{,}2^2} = 0{,}2828\ [\text{m}],\qquad
+    \hat{u}_{r} = \frac{(0-0{,}2;\ 0-0{,}2)}{0{,}2828} = -\tfrac{1}{\sqrt2}\,(\hat{\imath}+\hat{\jmath}) && \pts{1}\\
+    \hat{n}_1 &= (-\hat{k})\times\Bigl[-\tfrac{1}{\sqrt2}(\hat{\imath}+\hat{\jmath})\Bigr]
+    = \tfrac{1}{\sqrt2}\bigl[(\hat{k}\times\hat{\imath}) + (\hat{k}\times\hat{\jmath})\bigr]
+    = \tfrac{1}{\sqrt2}\,(-\hat{\imath}+\hat{\jmath}) && \pts{2}\\
+    \vec{B}_1 &= \frac{(4\pi\times10^{-7})(20)}{2\pi(0{,}2828)}\cdot\tfrac{1}{\sqrt2}(-\hat{\imath}+\hat{\jmath})
+    = 1{,}0\times10^{-5}\,(-\hat{\imath}+\hat{\jmath})\ [\text{T}] && \pts{3}\\
+    \frac{\vec{F}_{13}}{L} &= (10)\,\hat{k}\times1{,}0\times10^{-5}(-\hat{\imath}+\hat{\jmath})
+    = 1{,}0\times10^{-4}\bigl[-(\hat{k}\times\hat{\imath}) + (\hat{k}\times\hat{\jmath})\bigr]
+\end{align*}
+\[
+    \boxed{\frac{\vec{F}_{13}}{L} = -1{,}0\times10^{-4}\,(\hat{\imath}+\hat{\jmath})\ [\text{N/m}]}\ \pts{2}
+\]
+(Corrientes antiparalelas: repulsi\'on, $\vec{F}_{13}$ apunta en la direcci\'on que va de 1 hacia 3.)
+
+\subsection*{(b) Fuerza del conductor 2 sobre el conductor 3 \quad\textcolor{red}{(8 puntos)}}
+\begin{align*}
+    r_2 &= 0{,}3\ [\text{m}],\qquad \hat{u}_{r} = \frac{(0-(-0{,}3);\ 0)}{0{,}3} = \hat{\imath} && \pts{1}\\
+    \hat{n}_2 &= \hat{k}\times\hat{\imath} = \hat{\jmath} && \pts{2}\\
+    \vec{B}_2 &= \frac{(4\pi\times10^{-7})(30)}{2\pi(0{,}3)}\,\hat{\jmath} = 2{,}0\times10^{-5}\,\hat{\jmath}\ [\text{T}] && \pts{3}\\
+    \frac{\vec{F}_{23}}{L} &= (10)\,\hat{k}\times2{,}0\times10^{-5}\,\hat{\jmath}
+    = 2{,}0\times10^{-4}\,(\hat{k}\times\hat{\jmath})
+\end{align*}
+\[
+    \boxed{\frac{\vec{F}_{23}}{L} = -2{,}0\times10^{-4}\,\hat{\imath}\ [\text{N/m}]}\ \pts{2}
+\]
+(Corrientes paralelas: atracci\'on, $\vec{F}_{23}$ apunta desde 3 hacia 2.)
+
+\subsection*{(c) Fuerza resultante sobre el conductor 3 \quad\textcolor{red}{(2 puntos)}}
+\[
+    \frac{\vec{F}_R}{L} = \frac{\vec{F}_{13}}{L} + \frac{\vec{F}_{23}}{L}
+    = (-1{,}0 - 2{,}0)\times10^{-4}\,\hat{\imath} + (-1{,}0)\times10^{-4}\,\hat{\jmath}
+\]
+\[
+    \boxed{\frac{\vec{F}_R}{L} = (-3\,\hat{\imath} - \hat{\jmath})\times10^{-4}\ [\text{N/m}]}\ \pts{2}
+\]
+Magnitud: $|\vec{F}_R/L| = \sqrt{3^2+1^2}\times10^{-4} = 3{,}16\times10^{-4}$ [N/m], a
+$\arctan(1/3) = 18{,}4^\circ$ bajo el eje $-x$ (es decir, a $198{,}4^\circ$ del eje $+x$).
+
+\subsection*{(d) Vector fuerza resultante \quad\textcolor{red}{(2 puntos)}}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth, line width=0.9pt]
+    \draw[->] (-4.0,0)--(1.2,0) node[right]{$+x$};
+    \draw[->] (0,-1.8)--(0,1.0) node[above]{$+y$};
+    \draw[->,red,line width=1.3pt] (0,0)--(-1.2,-1.2);
+    \node[red,below,font=\small] at (-1.2,-1.25){$\vec{F}_{13}/L$};
+    \draw[->,green!50!black,line width=1.3pt] (0,0)--(-2.4,0);
+    \node[green!50!black,above,font=\small] at (-2.0,0.05){$\vec{F}_{23}/L$};
+    \draw[gray,dashed] (-1.2,-1.2)--(-3.6,-1.2) (-2.4,0)--(-3.6,-1.2);
+    \draw[->,orange!85!black,line width=1.8pt] (0,0)--(-3.6,-1.2);
+    \node[orange!85!black,left,font=\small] at (-3.6,-1.2){$\vec{F}_R/L$};
+    \node[font=\scriptsize] at (-1.55,-0.25){$18{,}4^\circ$};
+    \isale{0,0}
+    \node[ubbblue,above right] at (0.1,0.1){$I_3$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize Origen en el centro del conductor 3 (escala: $1$ unidad $= 0{,}83\times10^{-4}$ [N/m]).}
+\ \pts{2}
+\end{center}
+
+\end{document}

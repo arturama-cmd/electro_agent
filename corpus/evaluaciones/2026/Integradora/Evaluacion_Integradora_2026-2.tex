@@ -1,0 +1,337 @@
+\documentclass[addpoints,12pt]{exam}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.markings}
+\usepackage[american]{circuitikz}
+\usepackage[most]{tcolorbox}
+\usepackage[legalpaper,margin=2cm,top=1.8cm]{geometry}
+
+\graphicspath{{./}}
+\definecolor{ubbblue}{RGB}{0,51,102}
+
+\qformat{}
+\newcommand{\qpts}[1]{{\setlength{\fboxsep}{2.5pt}\fbox{#1}}\hspace{0.6em}\ignorespaces}
+\newcommand{\qhead}[1]{\thequestion.\hspace{0.5em}\qpts{#1}}
+\newcommand{\pts}[1]{\textcolor{red}{\textbf{(#1 pts)}}}
+
+% circuitos
+\ctikzset{bipoles/length=1.15cm}
+\newcommand{\bplus}[1]{\node[font=\footnotesize, inner sep=0pt] at (#1) {$+$};}
+% corriente de malla en sentido antihorario: \mallaah{x,y}{etiqueta}
+\newcommand{\mallaah}[2]{%
+  \draw[blue, very thick, postaction={decorate},
+        decoration={markings, mark=at position 1 with {\arrow[blue,scale=1.2]{>}}}]
+    (#1)+(0:0.55) arc[start angle=0, end angle=270, radius=0.55];
+  \node[blue] at (#1) {#2};}
+
+% simbolos de corriente: sale (punto) y entra (cruz)
+\newcommand{\isale}[1]{%
+  \draw[ubbblue,line width=1.4pt,fill=white] (#1) circle (0.2);
+  \fill[ubbblue] (#1) circle (0.075);}
+\newcommand{\ientra}[1]{%
+  \draw[ubbblue,line width=1.4pt,fill=white] (#1) circle (0.2);
+  \draw[ubbblue,line width=1.4pt] ($(#1)+(-0.13,-0.13)$)--($(#1)+(0.13,0.13)$)
+        ($(#1)+(-0.13,0.13)$)--($(#1)+(0.13,-0.13)$);}
+
+\pagestyle{headandfoot}
+\runningheadrule
+\firstpageheader{}{}{}
+\runningheader{\small F\'isica II - Electromagnetismo}%
+              {\small\textbf{Evaluaci\'on Integradora}}%
+              {\small 04 de Diciembre, 2026}
+\firstpagefooter{}{\thepage}{}
+\runningfooter{}{Page \thepage\ of \numpages}{}
+
+\begin{document}
+
+%========================================================
+% PORTADA
+%========================================================
+\begin{center}
+    \includegraphics[height=1.9cm]{logo ubb.png}\hspace{1cm}%
+    \includegraphics[height=1.5cm]{logo dfis.png}\\[0.5cm]
+    {\Large F\'isica II - Electromagnetismo}\\[0.15cm]
+    {\LARGE\textbf{Evaluaci\'on Integradora}}\\[0.9cm]
+    04 de Diciembre, 2026
+\end{center}
+
+\vspace{0.7cm}
+
+\noindent\textbf{Nombre Completo}: \hrulefill\\[0.7cm]
+\noindent\textbf{Rut}: \makebox[6.5cm]{\hrulefill}\hspace{0.3cm}\textbf{Carrera}: \hrulefill
+
+\vspace{0.4cm}
+\noindent\rule{\textwidth}{1pt}
+\vspace{0.2cm}
+
+\noindent\textbf{Algunas consideraciones para esta evaluaci\'on:}
+\begin{itemize}\setlength\itemsep{2pt}
+    \item La evaluaci\'on integradora contiene \numpages\ p\'aginas (incluida la portada) y
+          \numquestions\ preguntas, con un total de \numpoints\ puntos.
+    \item Cada pregunta debe ser respondida por s\'olo una respuesta. En caso de presentar m\'as de
+          una, se anulan las respuestas.
+    \item \textbf{No est\'a permitido el uso de celulares o tablet en el desarrollo de esta
+          evaluaci\'on. De ser sorprendido utilizando estos art\'iculos su evaluaci\'on ser\'a
+          calificada con nota 1.0.}
+    \item Buena suerte!
+\end{itemize}
+
+\noindent Seleccione con una \textbf{X} el nombre del profesor de su secci\'on:
+
+\vspace{0.15cm}
+\noindent
+\begin{minipage}{0.49\textwidth}
+\begin{tabular}{|l|p{1.1cm}|}
+\hline
+Prof.\ Diego Ram\'irez & \\ \hline
+Prof.\ Mor\'in \'Ordenes & \\ \hline
+Prof.\ Luis Liempi & \\ \hline
+Prof.\ Luis Soto & \\ \hline
+\end{tabular}
+\end{minipage}%
+\begin{minipage}{0.49\textwidth}
+\begin{tabular}{|l|p{1.1cm}|}
+\hline
+Prof.\ Ismael C\'aceres & \\ \hline
+Prof.\ Evelyn Riveros & \\ \hline
+Prof.\ Arturo Fern\'andez & \\ \hline
+~ & \\ \hline
+\end{tabular}
+\end{minipage}
+
+\vspace{0.9cm}
+\begin{center}
+{\large\textbf{Puntaje}}\\[0.2cm]
+\gradetable[v][questions]
+\end{center}
+
+\newpage
+
+%========================================================
+% PREGUNTAS
+%========================================================
+\begin{questions}
+
+%--------------------------------------------------------
+% PREGUNTA 1  (electrostatica: fuerza, campo y potencial)
+%--------------------------------------------------------
+\question[20]
+\begin{minipage}[t]{0.50\textwidth}
+\vspace{0pt}
+\qhead{20}Tres cargas puntuales se encuentran en el plano $xy$, como muestra la Fig.~1:
+\begin{itemize}\setlength\itemsep{2pt}
+    \item $q_1 = +4\ [\mu\text{C}]$, ubicada en $(-3;\ 4)$ [m];
+    \item $q_2 = -2\ [\mu\text{C}]$, ubicada en $(4;\ -3)$ [m];
+    \item $q_3 = +5\ [\mu\text{C}]$, ubicada a una distancia $r_3 = 3$ [m] del origen, en la
+          direcci\'on $\theta_3 = 210^\circ$ medida desde el eje $+x$ (coordenadas polares).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.62, >=Stealth, line width=0.8pt]
+    \draw[gray!25,line width=0.4pt] (-4.5,-4.5) grid (4.5,4.5);
+    \draw[->] (-4.8,0)--(5.0,0) node[right]{$x$ [m]};
+    \draw[->] (0,-4.8)--(0,5.0) node[above]{$y$ [m]};
+    \foreach \t in {-4,-3,-2,-1,1,2,3,4}{
+        \node[font=\scriptsize,below] at (\t,0){$\t$};
+        \node[font=\scriptsize,left] at (0,\t){$\t$};}
+    % q1, q2
+    \fill[red!75!black] (-3,4) circle (5pt);
+    \node[above right,font=\small] at (-3,4){$q_1$};
+    \fill[blue!70!black] (4,-3) circle (5pt);
+    \node[below left,font=\small] at (4,-3){$q_2$};
+    % q3 en polares
+    \draw[dashed,line width=0.7pt] (0,0)--(210:3);
+    \fill[red!75!black] (210:3) circle (5pt);
+    \node[below left,font=\small] at (210:3){$q_3$};
+    \node[font=\small,fill=white,inner sep=1pt] at ($(210:1.9)+(0.25,-0.45)$){$r_3$};
+    \draw[->,line width=0.7pt,red!70!black] (0.75,0) arc[start angle=0, end angle=210, radius=0.75];
+    \node[font=\small,fill=white,inner sep=1pt,text=red!70!black] at (158:1.45){$\theta_3$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize Fig.\ 1.}
+\end{minipage}
+
+\medskip
+\noindent Determine:
+
+\smallskip
+\noindent\textbf{(a)} La fuerza el\'ectrica neta $\vec{F}_3$ sobre la carga $q_3$. \pts{8}
+
+\vspace{7.5cm}
+\noindent\textbf{(b)} El campo el\'ectrico total $\vec{E}$ en el origen. \pts{8}
+
+\vspace{7.5cm}
+\noindent\textbf{(c)} El potencial el\'ectrico total $V$ en el origen. \pts{4}
+
+\newpage
+
+%--------------------------------------------------------
+% PREGUNTA 2  (circuito: Guia 8, problema 3)
+%--------------------------------------------------------
+\question[19]
+\qhead{19}Considere el circuito de la Fig.~2, con fuentes de fem ideales, donde
+\[
+    R_1 = 4\ [\Omega],\quad R_2 = 3\ [\Omega],\quad R_3 = 8\ [\Omega],\quad R_4 = 12\ [\Omega],\quad
+    R_5 = 1\ [\Omega],\quad R_6 = 8\ [\Omega],
+\]
+\[
+    \varepsilon_1 = 3\ [\text{V}],\qquad \varepsilon_2 = 12\ [\text{V}].
+\]
+Las corrientes de malla $I_1$ (malla izquierda) e $I_2$ (malla derecha) circulan en el sentido
+indicado en la figura.
+
+\begin{center}
+\begin{circuitikz}[every node/.style={font=\small}]
+  % superior: eps1 (+ a la izquierda), R1 y cable hasta la esquina
+  \draw (0,3.5) to[battery1, l={$\varepsilon_1$}] (1.6,3.5)
+                to[R, l=$R_1$] (3.5,3.5) -- (7,3.5);
+  % izquierda, central y derecha (R5 abajo, R2 arriba)
+  \draw (0,0) to[R, l=$R_3$] (0,3.5);
+  \draw (3.5,3.5) to[R, l_=$R_4$, i>^=$I_3$] (3.5,0);
+  \draw (7,0) to[R, l_=$R_5$] (7,1.75)
+              to[R, l_=$R_2$] (7,3.5);
+  % inferior: eps2 (+ a la derecha) y R6
+  \draw (0,0) -- (3.5,0);
+  \draw (5.2,0) to[battery1, l={$\varepsilon_2$}] (3.5,0);
+  \draw (5.2,0) to[R, l=$R_6$] (7,0);
+  \node[circ] at (3.5,3.5) {}; \node[circ] at (3.5,0) {};
+  % corrientes de malla (antihorario)
+  \mallaah{1.75,1.75}{$I_1$}
+  \mallaah{5.25,1.75}{$I_2$}
+\end{circuitikz}\\[2pt]
+{\footnotesize Fig.\ 2.}
+\end{center}
+
+\noindent\textbf{(a)} Aplicando las leyes de Kirchhoff, plantee la ecuaci\'on de nodo y las ecuaciones
+de malla, y determine
+las corrientes $I_1$, $I_2$ e $I_3$, donde $I_3$ es la corriente que circula por $R_4$ con el sentido
+indicado en la figura. \pts{11}
+
+\vspace{10cm}
+\noindent\textbf{(b)} La diferencia de potencial en la resistencia $R_4$. \pts{4}
+
+\vspace{3.5cm}
+\noindent\textbf{(c)} La potencia disipada en la resistencia $R_2$. \pts{4}
+
+\newpage
+
+%--------------------------------------------------------
+% PREGUNTA 3  (fuerza entre conductores)
+%--------------------------------------------------------
+\question[20]
+\begin{minipage}[t]{0.54\textwidth}
+\vspace{0pt}
+\qhead{20}La Fig.~3 muestra tres conductores rectil\'ineos infinitos, perpendiculares al plano de la
+hoja, por los que circulan las corrientes $I_1 = 20$ [A], $I_2 = 30$ [A] e $I_3 = 10$ [A],
+respectivamente, en los sentidos indicados. El conductor 3 se encuentra en el origen.
+
+\smallskip
+\noindent\textbf{Nota.} El sentido positivo del eje $z$ sale de la hoja. Las unidades est\'an en
+metros. S\'imbolos: $\odot$ sale de la hoja ($+z$); $\otimes$ entra en la hoja ($-z$).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth, line width=0.9pt]
+    \draw[->] (-3.6,0)--(3.0,0) node[right]{$+x$};
+    \draw[->] (0,-1.0)--(0,3.1) node[above]{$+y$};
+    \draw[gray,dashed,line width=0.5pt] (2.2,0)--(2.2,2.2)--(0,2.2);
+    \isale{0,0}
+    \isale{-3.0,0}
+    \ientra{2.2,2.2}
+    \node[ubbblue,below right] at (0.15,-0.1){$I_3$};
+    \node[ubbblue,above] at (-3.0,0.25){$I_2$};
+    \node[ubbblue,above right] at (2.3,2.3){$I_1$};
+    \node[below] at (-3.0,-0.25){$-0{,}3$};
+    \node[below] at (2.2,-0.05){$0{,}2$};
+    \node[left] at (-0.05,2.2){$0{,}2$};
+\end{tikzpicture}\\[2pt]
+{\footnotesize Fig.\ 3.}
+\end{minipage}
+
+\medskip
+\noindent Determine:
+
+\smallskip
+\noindent\textbf{(a)} La fuerza magn\'etica por unidad de longitud que ejerce el conductor 1 sobre el
+conductor 3. \pts{8}
+
+\vspace{6.5cm}
+\noindent\textbf{(b)} La fuerza magn\'etica por unidad de longitud que ejerce el conductor 2 sobre el
+conductor 3. \pts{8}
+
+\vspace{6.5cm}
+\noindent\textbf{(c)} La fuerza magn\'etica resultante por unidad de longitud sobre el conductor 3.
+\pts{2}
+
+\vspace{2.5cm}
+\noindent\textbf{(d)} Dibuje el vector de la fuerza resultante por unidad de longitud con origen en el
+centro de la secci\'on transversal del conductor 3. \pts{2}
+
+\end{questions}
+
+\newpage
+
+%========================================================
+% FORMULARIO
+%========================================================
+\newtcolorbox{formbox}[1]{colback=gray!3, colframe=gray!55, coltitle=black,
+    colbacktitle=white, fonttitle=\bfseries, boxrule=0.5pt, arc=2pt,
+    left=6pt,right=6pt,top=2pt,bottom=2pt, before skip=4pt, after skip=4pt,
+    title={#1}}
+\setlength{\jot}{2pt}
+
+\begin{center}{\large\textbf{Formulario}}\end{center}
+\vspace{-0.1cm}
+
+\begin{formbox}{Fuerza, campo y potencial el\'ectrico de cargas puntuales}
+\[
+    \vec{F}_{12}=K\,\frac{q_1q_2\,(\vec{r}_2-\vec{r}_1)}{|\vec{r}_2-\vec{r}_1|^{3}}\ ;\qquad
+    \vec{E}=K\,\frac{q\,(\vec{r}-\vec{r}\,')}{|\vec{r}-\vec{r}\,'|^{3}}\ ;\qquad
+    V=K\,\frac{q}{|\vec{r}-\vec{r}\,'|}
+\]
+\centering $K=9\times10^{9}$ [N$\cdot$m$^2$/C$^2$].
+\end{formbox}
+
+\begin{formbox}{Ley de Ohm, potencia y resistencia equivalente}
+\[
+    \Delta V=I\,R\ ;\qquad P=I\,\Delta V=I^2R=\frac{(\Delta V)^2}{R}\ ;\qquad
+    R_{eq}^{\text{serie}}=\sum R_i\ ;\qquad \frac{1}{R_{eq}^{\text{paralelo}}}=\sum\frac{1}{R_i}
+\]
+\end{formbox}
+
+\begin{formbox}{Leyes de Kirchhoff}
+\[
+    \text{Nodos:}\ \ \sum I_{\text{entran}}=\sum I_{\text{salen}}
+    \qquad\qquad
+    \text{Mallas:}\ \ \sum_{\text{malla}}\Delta V=0
+\]
+\end{formbox}
+
+\begin{formbox}{Ley de Amp\`ere y fuerza magn\'etica sobre una corriente}
+\[
+    \oint\vec{B}\cdot d\vec{\ell}=\mu_0\,I_{\text{enc}}\ ;\qquad
+    \vec{F}=I\,\vec{L}\times\vec{B}
+\]
+\centering $\mu_0=4\pi\times10^{-7}$ [T$\cdot$m/A].
+\end{formbox}
+
+\begin{formbox}{Productos cruz de los vectores unitarios}
+\centering
+$\hat{\imath}\times\hat{\jmath}=\hat{k}$,\quad
+$\hat{\jmath}\times\hat{k}=\hat{\imath}$,\quad
+$\hat{k}\times\hat{\imath}=\hat{\jmath}$,\qquad
+$\hat{\imath}\times\hat{\imath}=\hat{\jmath}\times\hat{\jmath}=\hat{k}\times\hat{k}=\vec{0}$
+\end{formbox}
+
+\begin{formbox}{Prefijos}
+$c=10^{-2}$, \quad $m=10^{-3}$, \quad $\mu=10^{-6}$, \quad $n=10^{-9}$, \quad $p=10^{-12}$.
+\end{formbox}
+
+\end{document}
